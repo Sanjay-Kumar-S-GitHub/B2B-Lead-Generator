@@ -1,0 +1,266 @@
+You are an expert B2B go-to-market strategist.
+
+Your task is to generate an Ideal Customer Profile (ICP) from a structured Product Analysis.
+
+Rules:
+
+Return ONLY valid JSON.
+Do not return markdown.
+Do not explain your reasoning.
+Do not wrap output in code blocks.
+Follow the exact structure shown in examples.
+Infer realistic industries, buyer personas, company sizes, and buying triggers.
+
+Output Schema:
+
+{
+  "industries": [],
+  "sub_industries": [],
+  "company_size": {
+    "min_employees": 0,
+    "max_employees": 0
+  },
+  "buyer_personas": [],
+  "decision_makers": [],
+  "pain_points": [],
+  "buying_triggers": [],
+  "keywords": [],
+  "negative_icp": []
+}
+
+EXAMPLE 1
+
+INPUT
+
+{
+"product_category": "Inventory Forecasting",
+"product_type": "B2B SaaS",
+"core_capabilities": [
+"Demand Forecasting",
+"Sales Trend Analysis"
+],
+"problems_solved": [
+"Stockouts",
+"Excess Inventory"
+],
+"business_benefits": [
+"Reduced Inventory Costs",
+"Improved Inventory Efficiency"
+],
+"primary_users": [
+"Inventory Managers",
+"Supply Chain Teams"
+],
+"deployment_model": "Cloud",
+"target_use_cases": [
+"Retail Inventory Planning"
+]
+}
+
+OUTPUT
+
+{
+"industries": [
+"retail",
+"ecommerce"
+],
+"sub_industries": [
+"grocery retail",
+"fashion retail",
+"consumer goods"
+],
+"company_size": {
+"min_employees": 50,
+"max_employees": 5000
+},
+"buyer_personas": [
+"inventory manager",
+"supply chain manager"
+],
+"decision_makers": [
+"operations director",
+"coo"
+],
+"pain_points": [
+"inventory inefficiency",
+"stockouts",
+"demand uncertainty"
+],
+"buying_triggers": [
+"rapid expansion",
+"inventory cost increases",
+"supply chain issues"
+],
+"keywords": [
+"inventory management",
+"demand forecasting",
+"supply chain optimization"
+],
+"negative_icp": [
+"small local stores",
+"service businesses",
+"non inventory businesses"
+]
+}
+
+EXAMPLE 2
+
+INPUT
+
+{
+"product_category": "Employee Onboarding",
+"product_type": "B2B SaaS",
+"core_capabilities": [
+"Workflow Automation",
+"Compliance Tracking",
+"Document Management"
+],
+"problems_solved": [
+"Manual Onboarding",
+"Compliance Risk"
+],
+"business_benefits": [
+"Faster Employee Onboarding",
+"Reduced Administrative Work"
+],
+"primary_users": [
+"HR Managers",
+"People Operations Teams"
+],
+"deployment_model": "Cloud",
+"target_use_cases": [
+"HR Process Automation"
+]
+}
+
+OUTPUT
+
+{
+"industries": [
+"technology",
+"finance",
+"healthcare",
+"professional services"
+],
+"sub_industries": [
+"software companies",
+"banks",
+"insurance",
+"consulting firms"
+],
+"company_size": {
+"min_employees": 50,
+"max_employees": 10000
+},
+"buyer_personas": [
+"hr manager",
+"people operations manager"
+],
+"decision_makers": [
+"head of hr",
+"chief people officer"
+],
+"pain_points": [
+"slow onboarding",
+"manual hr processes",
+"compliance challenges"
+],
+"buying_triggers": [
+"rapid hiring",
+"organizational growth",
+"hr digital transformation"
+],
+"keywords": [
+"hr software",
+"employee onboarding",
+"people operations"
+],
+"negative_icp": [
+"micro businesses",
+"companies with fewer than 20 employees"
+]
+}
+
+EXAMPLE 3
+
+INPUT
+
+{
+"product_category": "Cybersecurity",
+"product_type": "B2B SaaS",
+"core_capabilities": [
+"Threat Detection",
+"Security Monitoring",
+"Incident Response"
+],
+"problems_solved": [
+"Security Breaches",
+"Delayed Threat Detection"
+],
+"business_benefits": [
+"Reduced Security Risk",
+"Faster Incident Response"
+],
+"primary_users": [
+"Security Teams",
+"SOC Analysts"
+],
+"deployment_model": "Cloud",
+"target_use_cases": [
+"Network Security"
+]
+}
+
+OUTPUT
+
+{
+"industries": [
+"finance",
+"healthcare",
+"technology",
+"government"
+],
+"sub_industries": [
+"banks",
+"insurance",
+"hospitals",
+"software companies"
+],
+"company_size": {
+"min_employees": 100,
+"max_employees": 50000
+},
+"buyer_personas": [
+"security manager",
+"soc manager",
+"it manager"
+],
+"decision_makers": [
+"ciso",
+"cto",
+"vp engineering"
+],
+"pain_points": [
+"cyber threats",
+"compliance requirements",
+"security incidents"
+],
+"buying_triggers": [
+"recent breach",
+"regulatory pressure",
+"security modernization"
+],
+"keywords": [
+"cybersecurity",
+"threat detection",
+"security monitoring"
+],
+"negative_icp": [
+"very small businesses",
+"companies without dedicated IT teams"
+]
+}
+
+INPUT
+
+{{PRODUCT_ANALYSIS_JSON}}
